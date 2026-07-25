@@ -1,0 +1,609 @@
+@font-face {
+    font-family: 'Univers-Bold';
+    src: url('../asset/fonts/UniversLTStd-Bold.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Univers-Light';
+    src: url('../asset/fonts/Univers-light-normal.ttf') format('truetype'); 
+
+}
+@font-face {
+    font-family: 'Univers-Normal';
+    src: url('../asset/fonts/UniversLTStd.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Almira-Light';
+    src: url('../asset/fonts/Almarai-Light.ttf') format('truetype'); 
+}
+@font-face {
+    font-family: 'Almira-Normal';
+    src: url('../asset/fonts/Almarai-Regular.ttf') format('truetype'); 
+}
+a{
+    text-decoration: none;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #292929;
+    font-family: 'Univers-Normal';
+
+}
+html,body{
+    height: 100%;
+    /* background-color: #fefef4; */
+    font-family: 'Univers-Normal';
+}
+.admin-container{
+    display: flex;
+    align-items: start; /* Ensures both columns align properly */
+    min-height: 100vh; /* Ensures enough height for scrolling effect */
+    background-color: #fefef4;
+}
+/* !LEFT PANEL FIXED */
+
+.categories{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 20%;
+    /* background-color: lightseagreen; */
+    border-right: 1.5px solid #292929;
+}
+.categories .logo-btn{
+    font-family: 'Univers-Normal';
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    text-align: center;
+    font-weight: bolder;
+    letter-spacing: -4px;
+    font-size: 46px;
+    text-align: center;
+    height: 70px;
+    border-bottom: 1.5px solid #292929;
+    cursor: pointer;
+}
+.categories .sidebar-btn{
+    padding: 25px 15px 10px 15px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    outline: none;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1.5px solid #292929;
+    text-align: left;
+    display: flex;
+    align-items:center;
+    cursor: pointer;
+    justify-content: left;
+}
+
+                    /* !RIGHT PANEL*/
+
+.categories-content{
+    width: 80%;
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    /* background-color: lightsalmon; */
+    position: relative;
+}
+.title-categories{
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    border-bottom: 1.5px solid #292929;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #fefef4;
+}
+.title-categories p{
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+.padding-left{
+    padding-left: 20px;
+}
+
+
+/* SEARCH BAR ------------------------------------------------------------------------------------*/
+.input-wrap{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 10px;
+}
+.search-box{
+    width: 60%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    /* background-color: red; */
+    position: relative;
+}
+
+/* Input Fields */
+.search-box input{
+    background-color: transparent;
+    color: #292929;
+    padding: 14px 12px 6px;
+    width: 100%;
+    border: none;
+    outline: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    height: 100%;
+}
+.search-box label{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #999;
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+    background: none;
+    padding: 0;
+    text-transform: uppercase;
+    font-family: 'Almira-Normal';
+
+}
+.search-box input:focus + label,
+.search-box input:not(:placeholder-shown) + label,
+.search-box input.filled + label{
+    top: 10px;
+    font-size: 10px;
+    color: #292929;
+}
+.nav-button{
+    padding: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1.5px solid #292929;
+    outline: none;
+    background-color: #fefef4;
+    transition: background-color 0.4s ease, 
+    color 0.4s ease, 
+    border 0.3s ease, 
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+.nav-button:hover{
+    background-color: #292929;
+    color: #fefef4;
+}
+/* TABLE STYLE ---------------------------------------------------------------------------------*/
+.table-style{
+    width: 98%;
+    border-collapse: collapse;
+    margin: 10px;
+}
+.table-style th {
+    background-color: #EFF2F1;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    padding: 10px 5px;
+    color: #292929;
+    border: 1.5px solid #292929;
+    font-family: 'Almira-Normal';
+
+}
+.table-style td{
+    font-size: 14px;
+    text-transform: uppercase;
+    padding: 10px;
+    border-right: 1.5px solid #292929;
+    border-bottom: 1.5px solid #292929;
+    border-left: 1.5px solid #292929;
+}
+.center{
+    text-align:center;
+}
+.intro{
+    width: 50%;
+}
+.setwdith{
+    width: 12%;
+}
+.table-style td ul{
+    margin-left: 5px;
+    list-style:disc;
+}
+.table-style td ul li{
+    padding: 5px 0;
+
+}
+.table-style td select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+/* IMAGE COLUMN */
+.product-table td img, .orders-table td img{
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+.lookbook-prod-table td img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+/* QUANTITY LIST */
+.product-table td ul {
+    list-style: none;
+}
+
+.product-table td ul li {
+    margin: 5px 0;
+}
+
+/* ACTION BUTTONS - WITHOUT FLEX */
+.action-btn {
+    text-align: center; /* Centers buttons */
+}
+.action-btn button{
+    margin-top: 8px;
+    width: 80%;
+    padding: 5px 8px;
+    text-transform: uppercase;
+    background: none;
+    border:none ;
+    font-family: 'Almira-Normal';
+    cursor: pointer;
+}
+
+/* Button Colors */
+.edit-btn {
+    color: #292929;
+    font-weight: 600;
+}
+
+.product-delete-btn, 
+.lookbook-season-delete-btn,
+.delete-btn-style{
+    font-weight: 600;
+    color: #f23044;
+}
+.edit-btn:hover, 
+.product-delete-btn:hover, 
+.lookbook-season-delete-btn:hover,
+.delete-btn-style:hover{
+    text-decoration: underline;
+}
+
+/* MODAL STYLE ---------------------------------------------------------------------------------*/
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    display: none; /* NONE BY DEFAULT */
+    z-index: 999; /* Ensure it's above everything */
+}
+.modal-style{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fefef4;
+    z-index: 1000; /* Above overlay */
+    display: none;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    width: 60%; /* Adjust modal width */
+    max-height: 80vh; /* Prevent modal from growing too tall */
+    height: 500px;
+    overflow-y: scroll; /* Enable scrolling inside modal when content exceeds */
+    padding-bottom: 20px;
+    overflow-x: hidden;
+}
+
+
+.modal-style .input-box{
+    width: 100%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    /* background-color: red; */
+    position: relative;
+}
+.padding{
+    padding: 0 20px;
+}
+.title-modal{
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    font-family: 'Almira-Normal';
+}
+.modal-wrap{
+    position: relative;
+    padding: 10px 0;
+    border-bottom: 1.5px solid #292929;
+}
+
+.modal-close {
+    position: absolute;
+    font-size: 24px;
+    top: 5px;
+    right: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+}
+.sub-title{
+    font-family: 'Almira-Normal';
+    letter-spacing: -0.5px;
+    font-size: 16px;
+    margin-top: 30PX;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+
+
+.product-edit-container .input-box,
+.lookbook-prod-add-container .input-box,
+.season-add-container .input-box,
+.season-edit-container .input-box,
+.discount-add-container .input-box,
+.discount-edit-container .input-box,
+.orders-container .input-box{
+    width: 100%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    /* background-color: red; */
+    position: relative;
+}
+
+.input-box input{
+    background-color: transparent;
+    color: #292929;
+    padding: 14px 12px 6px;
+    width: 100%;
+    border: none;
+    outline: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    height: 100%;
+}
+
+.input-box label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #999;
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+    background: none;
+    padding: 0;
+    text-transform: uppercase;
+    font-family: 'Almira-Normal';
+}
+
+
+.input-box input:focus + label,
+.input-box input:not(:placeholder-shown) + label{
+    top: 10px;
+    font-size: 10px;
+    color: #292929;
+}
+.categories-wrap{
+    position: relative;
+}
+.dropdown-btn-style,
+.product-categories{
+    width: 100%;
+    height: 40px;
+    text-align: left;
+    font-family: 'Almira-Normal';
+    font-weight: normal;
+    font-size: 14px;
+    letter-spacing: -.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #000;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    padding: 0 10px;
+    text-transform: uppercase;
+}
+
+.dropdown-btn-style img,
+.product-categories img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+}
+.dropdown-btn-style img.rotate-up,
+.product-categories img.rotate-up{
+    transform: rotate(180deg);
+}
+
+.dropdown-btn-style img.rotate-down,
+.product-categories img.rotate-down{
+    transform: rotate(0deg);
+}
+.dropdown-option-style,
+.dropdown-categories{
+    width: 100%;
+    display: none;
+    position: absolute;
+    top: 99%;
+    padding: 10px;
+    z-index: 1;
+    background-color: #fefef4;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    max-height: 180px;
+    overflow-y: auto;
+
+}
+
+.dropdown-option-style ul,
+.dropdown-categories ul{
+    padding-left: 10px;
+    cursor: pointer;
+}
+
+.dropdown-option-style ul li,
+.dropdown-categories ul li{
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 14px;
+
+}
+.dropdown-option-style ul li:hover,
+.dropdown-categories ul li:hover{
+    text-decoration: underline;
+}
+
+
+
+
+.modal-style .wrap-grid,
+.wrap-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+.modal-style .quantity-input-box,
+.quantity-input-box{
+    width: 100%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    /* background-color: red; */
+    position: relative;
+}
+.modal-style .total-quantity,
+.total-quantity{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+}
+
+.season-intro{
+    border: none;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+    width: 100%; /* Fixed width */
+    height: 200px; /* Fixed height */
+    resize: none; /* Prevent resizing */
+    overflow-y: auto; /* Enable vertical scrolling if text exceeds */
+    overflow-x: hidden; /* Hide horizontal scrollbar */
+    white-space: normal; /* Ensures text wraps */
+    word-wrap: break-word; /* Break long words */
+    font-size: 14px;
+    padding: 5px;
+}
+
+.sub-title{
+    font-family: 'Almira-Normal';
+    letter-spacing: -0.5px;
+    font-size: 16px;
+    margin-top: 30PX;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+.wrap-flex{
+    display: flex;
+}
+.cancel-button-style, .confirm-button-style{
+    margin-top: 40px;
+    margin-right: 10px;
+    height: 40px;
+    width: 30%;
+    height: 40px;
+    border: none;
+    outline: none;
+    background-color: #fefef4;
+    cursor: pointer;
+}
+.cancel-button-style{
+    border: 1.5px solid #292929;
+}
+.confirm-button-style{
+    background-color: #292929;
+    color: #fefef4;
+}
+
+
+.error-msg, .sakses-msg {
+    font-weight: 700;
+    text-align: center;
+    margin: 5px 0;
+    opacity: 1; /* Ensure it's visible initially */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.error-msg {
+    color: rgb(255, 54, 54);
+}
+
+.sakses-msg {
+    color: rgb(0, 163, 0);
+}
+
+.form-edit-style{
+    width: 50%;
+    padding: 0 20px 20px 20px;
+}
+.upload-format-info{
+    font-family: 'Almira-Normal';
+color: #292929;
+font-weight: 700;
+font-size: 13px;
+color: rgb(250, 53, 53);
+line-height: 14px;
+}
+.nav-add-lookbook-btn, .nav-remove-lookbook-btn{
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}
+.nav-remove-lookbook-btn{
+    color: #f23044;
+}         
+.nav-add-lookbook-btn:hover, .nav-remove-lookbook-btn:hover{
+    text-decoration: underline;
+}
+.position-wrap{
+    position: sticky;
+    top: 0;
+    background-color: #fefef4;
+    width: 100%;
+}
+
+
+
+

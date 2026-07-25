@@ -1,0 +1,637 @@
+@font-face {
+    font-family: 'Univers-Bold';
+    src: url('asset/fonts/UniversLTStd-Bold.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Univers-Light';
+    src: url('asset/fonts/Univers-light-normal.ttf') format('truetype'); 
+
+}
+@font-face {
+    font-family: 'Univers-Normal';
+    src: url('asset/fonts/UniversLTStd.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Almira-Light';
+    src: url('asset/fonts/Almarai-Light.ttf') format('truetype'); 
+}
+@font-face {
+    font-family: 'Almira-Normal';
+    src: url('asset/fonts/Almarai-Regular.ttf') format('truetype'); 
+}
+a{
+    text-decoration: none;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #292929;
+    font-family: 'Univers-Normal';
+
+}
+
+html,body{
+    height: 100%;
+    background-color: #EFF2F1;
+    font-family: 'Univers-Normal';
+    position: relative;
+}
+body{
+    margin-top: 50px;
+}
+.checkout{
+    position: relative;
+}
+.checkout .navbar{
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    position: fixed;
+    top: 0;
+    border-bottom: 1.5px solid #292929;
+    background-color: #EFF2F1;
+    transition: all 0.3s ease-in-out;
+    z-index: 10;
+
+}
+
+.navbar .navbar-search {
+    position: absolute;
+    top: 50%;
+    left: 20px; /* Keep it at the left edge */
+    transform: translateY(-50%);
+    display: flex;
+}
+.navbar .navbar-search .search{
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+.navbar .modal-search {
+    width: calc(100% - 40px);
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: none;
+    align-items: center;
+    padding: 0 15px; /* Add padding for spacing */
+    border-radius: 5px;
+}
+
+.navbar .modal-search .search-input {
+    flex: 1; /* Makes input take full width */
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 16px;
+    background: none;
+    color: #292929; /* Adjust color based on design */
+    font-family: 'Almira-Light';
+    font-weight: bold;
+}
+
+.navbar .modal-search .search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+
+.navbar .modal-search .search-btn img {
+    object-fit: contain;
+}
+
+.navbar .navbar-brand p{
+    font-family: 'Univers-Bold';
+    font-size: 28px;
+    letter-spacing: -2px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #000;
+}
+.navbar .navbar-cart-acc {
+    position: absolute;
+    top: 50%;
+    right: 20px; /* Keep it at the right edge */
+    transform: translateY(-50%);
+}
+.navbar button{
+    width: 20px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.navbar button img{
+    width: fit-content;
+    height: 100%;
+    object-fit: contain;
+    color: red;
+}
+.navbar .navbar-cart-acc{
+    width: fit-content;
+    display: flex;
+    gap: 25px;
+}
+
+
+.breadcrumb{
+    padding: 30px 20px 30px 20px;
+    border-bottom: 1.5px solid #292929;
+    margin-top: 50px;
+}
+.breadcrumb .breadcrumb-wrap{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.breadcrumb-item{
+    font-family: 'Almira-Light';
+    font-size: 24px;
+    letter-spacing: -1px;
+    padding: 0;
+    margin: 0;
+    opacity: 1;
+}
+.breadcrumb-item:last-child{
+    color: #8C8D8D;
+}
+.breadcrumb-title{
+    color: #292929;
+    font-size: 56px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+
+
+
+.checkout-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    padding: 0 0 0 20px;
+    align-items: start; /* Ensures both columns align properly */
+    min-height: 100vh; /* Ensures enough height for scrolling effect */
+    border-bottom: 1.5px solid #292929;
+}
+
+                    /* BILLING INFO */
+
+/* Main Container */
+.billing-info {
+    position: sticky;
+    top: 50px;
+    height: 100vh;
+    width: 100%;
+    padding-right: 20px;
+    padding-top: 10px;
+}
+
+.billing-info .title {
+    font-family: 'Almira-Normal';
+    letter-spacing: -0.5px;
+    font-size: 16px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.billing-info .title:nth-child(1) {
+    margin-top: 30px;
+}
+
+/* Input Box Styling */
+.billing-info .input-box {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+}
+
+/* Input Fields */
+.billing-info .input-box input {
+    background-color: transparent;
+    color: #292929;
+    padding: 14px 12px 6px;
+    width: 100%;
+    border: none;
+    outline: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    height: 100%;
+}
+
+/* Label Default (Centered Inside Input, Left-Aligned) */
+.billing-info .input-box label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #999;
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+    background: none;
+    padding: 0;
+    text-transform: uppercase;
+    font-family: 'Almira-Normal';
+
+}
+
+/* Move Label to Top Inside Input When Focused or Filled */
+.billing-info .input-box input:focus + label,
+.billing-info .input-box input:not(:placeholder-shown) + label {
+    top: 10px;
+    font-size: 10px;
+    color: #292929;
+}
+
+.wrap-flex {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Style for radio buttons */
+.wrap-flex input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #292929;
+    margin: 0 8px;
+}
+
+.wrap-flex input[type="radio"] + label {
+    font-family: 'Almira-Normal';
+    font-size: 14px;
+    cursor: pointer;
+    color: #292929; 
+    letter-spacing: -0.5px;
+}
+
+/* Style for disabled radio labels */
+.wrap-flex input[type="radio"]:disabled + label {
+    color: gray; /* Gray out the disabled labels */
+    cursor: not-allowed;
+}
+
+
+/* Style for disabled labels */
+.disabled-label {
+    color: gray; /* Makes the text look disabled */
+    cursor: not-allowed;
+}
+
+.billing-info .add-cart{
+    padding: 15px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Univers-Normal';
+    font-weight: normal;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: -.2px;
+    background-color: #292929;
+    color: #EFF2F1;
+    border: none;
+    margin-top: 4rem;
+    cursor: pointer;
+    transition: background-color 0.4s ease, 
+    color 0.4s ease, 
+    border 0.3s ease, 
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.billing-info .add-cart:hover{
+    background-color: #EFF2F1;
+    border: 1.5px solid #292929;
+    color: #292929;
+    transform: translateY(-2px);
+}
+
+
+/* ORDER */
+
+.order {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-left: 1.5px solid #292929;
+}
+.order-wrap{
+    display: flex;
+    height: fit-content;
+    border-bottom: 1.5px solid #292929;
+}
+.order-wrap .image{
+    width: 150px;
+    height: 150px;
+    margin-left: 10px;
+}
+.order-wrap .image img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.order-wrap .prod-order{
+    width: 360px;
+    padding-right: 1px;
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+    font-family: 'Almira-Normal';
+}
+.order-wrap .prod-order .product-name{
+    letter-spacing: -0.5px;
+    color: #292929;
+}
+.order-wrap .prod-order .size-wrap{
+    position: relative;
+    margin: 20px 0 40px 0;
+}
+.order-wrap .prod-order .size-wrap p{
+    margin-left: 5px;
+}
+.order-wrap .prod-order .size-wrap .sizing{
+    width: 16px;
+    height: 16px;
+    border: none;
+    background-color: none;
+    outline: none;
+    display: flex;
+    font-size: 16px;
+}
+
+.order-wrap .prod-order .size-wrap .sizing img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+}
+.order-wrap .prod-order .size-wrap .sizing img.rotate-up {
+    transform: rotate(180deg);
+}
+
+.order-wrap .prod-order .size-wrap .sizing img.rotate-down {
+    transform: rotate(0deg);
+}
+/* Dropdown Animation */
+.order-wrap .prod-order .size-wrap .dropdown-size{
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    position: absolute;
+    top: 99%; /* Places it right below the button */
+    left: 0;
+    width: 50%; /* IMPORTANT CHANGE THE WIDTH IF CUSTOMIZE */
+    min-height: 100px;
+    background: #EFF2F1; /* Ensure visibility */
+    z-index: 10; /* Stays above other elements */
+    padding: 0 0 5px 5px;
+    font-size: 14px;
+    text-transform: lowercase;
+}
+.order-wrap .prod-order .size-wrap .dropdown-size li{
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+
+.order-wrap .prod-order .quantity{
+    flex: 1;
+    display: flex;
+    align-items:flex-end;
+    gap: 10px;
+}
+.order-wrap .prod-order .quantity button{
+    background-color: none;
+    border: none;
+    outline: none;
+    width: 20px;
+    height: 20px;
+}
+.order-wrap .prod-order .quantity span{
+    font-size: 14px;
+}
+
+
+.order-wrap .order-price {
+    flex-grow: 1; /* Takes up remaining space */
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    justify-content: flex-end; /* Push content to the bottom */
+    text-align: left; /* Align price to the right */
+    margin: 10px 0;
+    font-weight: bolder;
+}
+
+                    /* DISCOUNT */
+
+.order .discount-wrap{
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+}
+/* Input Box Styling */
+.order .discount-wrap .input-box {
+    position: relative;
+    width: 80%;
+    height: 40px;
+    box-shadow: inset 0 0 0 0.5px #292929;
+    outline: 1px solid #292929;
+}
+
+/* Input Fields */
+.order .discount-wrap .input-box input {
+    background-color: transparent;
+    color: #292929;
+    padding: 14px 12px 6px;
+    width: 100%;
+    border: none;
+    outline: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    height: 100%;
+}
+
+/* Label Default (Centered Inside Input, Left-Aligned) */
+.order .discount-wrap .input-box label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #999;
+    transition: all 0.3s ease-in-out;
+    pointer-events: none;
+    background: none;
+    padding: 0;
+    text-transform: uppercase;
+    font-family: 'Almira-Normal';
+}
+
+/* Move Label to Top Inside Input When Focused or Filled */
+/* .discount-wrap .input-box input:focus + label,
+.discount-wrap .input-box input:not(:placeholder-shown) + label {
+    top: 10px;
+    font-size: 10px;
+    color: #292929;
+} */
+
+/* Default Button Style */
+.discount-wrap .discount-btn {
+    flex: 1;
+    background-color: transparent;
+    outline: none;
+    border: none;
+    box-shadow: inset 0 0 0 1px #292929;
+    font-weight: bold;
+    pointer-events: none;
+    cursor:none;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out; /* Smooth effect */
+}
+
+
+
+
+
+
+.order .total-price{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    height: 50vh;
+}
+.order .total-price h1:nth-child(1){
+    font-weight: 500;
+    letter-spacing: -2px;
+    font-family: 'Univers-Normal';
+}
+
+
+/* Backdrop overlay */
+.backdrop{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Dark overlay */
+    display: none; /* NONE BY DEFAULT */
+    z-index: 999; /* Ensure it's above everything */
+}
+
+/* Success message */
+.success-message {
+    font-family: 'Almira-Normal';
+    background-color: #fefef4;
+    width: 500px;
+    height: 500px;
+    height: fit-content;
+    padding: 20px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    z-index: 1000; /* Ensures it's above the backdrop */
+    border: 1.5px solid #292929;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+.success-message h1{
+    letter-spacing: -0.5px;
+}
+.success-message p{
+    margin-top: 10px;
+}
+.success-message span{
+    font-weight: bold;
+}
+.success-message .index{
+    padding: 15px;
+    text-align: center;
+    font-family: 'Univers-Normal';
+    font-weight: normal;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: -.2px;
+    background-color: #292929;
+    color: #fefef4;
+    border: none;
+    margin-top: 4rem;
+    cursor: pointer;
+    transition: background-color 0.4s ease, 
+    color 0.4s ease, 
+    border 0.3s ease, 
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.success-message .index:hover{
+    background-color: #fefef4;
+    border: 1.5px solid #292929;
+    color: #292929;
+    transform: translateY(-1px);
+}
+.discount-display{
+    text-align: right;
+    width: 100%;
+    color: red;
+    padding: 10px;
+    font-size: 32px;
+}
+
+
+
+
+
+
+    /* FOOTER START */
+.checkout .footer-title-wrapper{
+    position: relative;
+    width: 100%;
+    border-top: 1.5px solid #292929;
+    border-bottom: 1.5px solid #292929;
+    margin-top: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    font-size: 28px;
+    letter-spacing: -2px;
+    font-weight: bold;
+}
+            /* FOOTER  */
+footer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px 20px 20px;
+    width: 100%;
+    border-collapse: collapse;
+}
+footer .wrapper{
+    width: 25%;
+    height: 200px;
+    padding: 20px;
+    box-shadow: inset 0 0 0 1px #292929;
+    outline: 1px solid #292929;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+footer .wrapper .title{
+    font-weight: bold;
+    margin-bottom: 20px;
+}

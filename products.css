@@ -1,0 +1,446 @@
+@font-face {
+    font-family: 'Univers-Bold';
+    src: url('asset/fonts/UniversLTStd-Bold.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Univers-Light';
+    src: url('asset/fonts/Univers-light-normal.ttf') format('truetype'); 
+
+}
+@font-face {
+    font-family: 'Univers-Normal';
+    src: url('asset/fonts/UniversLTStd.otf') format('opentype'); 
+}
+@font-face {
+    font-family: 'Almira-Light';
+    src: url('asset/fonts/Almarai-Light.ttf') format('truetype'); 
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #292929;
+}
+
+html,body{
+    height: 100%;
+    background-color: #EFF2F1;
+    font-family: 'Univers-Normal', monospace;
+}
+a{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+.navbar{
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    position: relative;
+    border-bottom: 1.5px solid #292929;
+}
+
+.navbar .navbar-search {
+    position: absolute;
+    top: 50%;
+    left: 20px; /* Keep it at the left edge */
+    transform: translateY(-50%);
+    display: flex;
+}
+.navbar .navbar-search .search{
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+.navbar .modal-search {
+    width: calc(100% - 40px);
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: none;
+    align-items: center;
+    padding: 0 15px; /* Add padding for spacing */
+    border-radius: 5px;
+}
+
+.navbar .modal-search .search-input {
+    flex: 1; /* Makes input take full width */
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 16px;
+    background: none;
+    color: #292929; /* Adjust color based on design */
+    font-family: 'Almira-Light';
+    font-weight: bold;
+}
+
+.navbar .modal-search .search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+
+.navbar .modal-search .search-btn img {
+    object-fit: contain;
+}
+
+.navbar .navbar-brand p{
+    font-family: 'Univers-Bold';
+    font-size: 28px;
+    letter-spacing: -2px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #000;
+}
+.navbar .navbar-cart-acc {
+    position: absolute;
+    top: 50%;
+    right: 20px; /* Keep it at the right edge */
+    transform: translateY(-50%);
+}
+.navbar button{
+    width: 20px;
+    height: 20px;
+    background: none;
+    border: none;
+}
+.navbar button img{
+    width: fit-content;
+    height: 100%;
+    object-fit: contain;
+    color: red;
+}
+.navbar .navbar-cart-acc{
+    width: fit-content;
+    display: flex;
+    gap: 25px;
+}
+
+
+.breadcrumb{
+    padding: 30px 20px 30px 20px;
+    border-bottom: 1.5px solid #292929;
+}
+.breadcrumb .breadcrumb-wrap{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.breadcrumb-item{
+    font-family: 'Almira-Light';
+    font-size: 24px;
+    letter-spacing: -1px;
+    padding: 0;
+    margin: 0;
+    opacity: 1;
+}
+.breadcrumb-item:last-child{
+    color: #8C8D8D;
+}
+.breadcrumb-title{
+    color: #292929;
+    font-size: 56px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.filter-sort{
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1.5px solid #292929;
+    justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.filter-sort .filter-options, .sort-options{
+    font-family: 'Almira-Light';
+    font-weight: bolder;
+    text-transform: lowercase;
+    letter-spacing: -0.5px;
+    font-size: 18px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.filter-sort .filter-options img{
+    width: 20px;
+    height: 20px;
+}
+.filter-sort .sort-options img{
+    width: 24px;
+}
+.filter-options img,
+.sort-options img {
+    transition: transform 0.3s ease-in-out;
+}
+
+.filter-options img.rotate-up{
+    transform: rotate(-180deg);
+
+}
+.sort-options img.rotate-up {
+    transform: rotate(180deg);
+}
+
+.filter-options img.rotate-down,
+.sort-options img.rotate-down {
+    transform: rotate(0deg);
+}
+
+.product-container .drop-filter-options{
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    top: 0;
+    left: 20px;
+    display: none;
+}
+.product-container .drop-sort-options{
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    top: 0;
+    right: 20px;
+    display: none; 
+
+}
+.product-container .drop-filter-options li{
+    text-align: left;
+}
+.product-container .drop-sort-options li{
+    text-align: right;
+}
+
+                                        /* DROPDOWN UNDERLINE ANIMATION */
+
+.product-container .drop-filter-options li,
+.product-container .drop-sort-options li {
+    list-style-type: none;
+    margin: 10px 0;
+    padding: 5px;
+    font-family: 'Almira-Light';
+    font-weight: bolder;
+    text-transform: lowercase;
+    letter-spacing: -0.5px;
+    position: relative;
+    overflow: hidden; /* Ensures the underline doesn't overflow */
+    cursor: pointer;
+}
+
+/* Add the underline effect for Filter Options (starts from left) */
+.product-container .drop-filter-options li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0; /* Start from the left */
+    width: 0; /* Initially no width */
+    height: 2px; /* Thickness of the underline */
+    background-color: black; /* Change to match your design */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Expand the underline to full width on hover */
+.product-container .drop-filter-options li:hover::after, 
+.product-container .drop-sort-options li:hover::after{
+    width: 100%;
+}
+
+/* Add the underline effect for Sort Options (starts from right) */
+.product-container .drop-sort-options li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0; /* Start from the left */
+    width: 0; /* Initially no width */
+    height: 2px; /* Thickness of the underline */
+    background-color: black; /* Change to match your design */
+    transition: width 0.3s ease-in-out;
+}
+
+
+
+
+
+
+                            /* PRODUCTS DISPLAY */
+a{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+.product-container {
+    position: relative;
+    padding: 0 20px;
+    width: 100%;
+    height: fit-content;
+    border-collapse: collapse;
+}
+
+
+
+/* .product-container .product-listing {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    justify-content: start; 
+} */
+.product-container .product-listing{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-wrap: wrap;
+}
+
+.product-listing a {
+    display: contents; /* Removes extra anchor spacing */
+}
+.product-container .product-listing .product {
+    max-width: 300px; /* Ensures products don't stretch too much */
+}
+
+
+
+.product-container .product-listing .product .product-image {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 5px; 
+    box-shadow: inset 0 0 0 1px #292929;
+}
+
+.product-container .product-listing .product .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-container .product-listing .product .product-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    box-shadow: inset 0 0 0 1px #292929;
+}
+
+.product-container .product-listing .product .product-details .product-name {
+    text-transform: lowercase;
+    font-family: 'Almira-Light';
+    color: #292929;
+    letter-spacing: -0.8px;
+    font-size: 18px;
+    font-weight: lighter;
+}
+
+.product-container .product-listing .product .product-details .product-price {
+    font-size: 14px;
+    font-weight: bolder;
+    font-family: 'Univers-Bold';
+    letter-spacing: -0.5px;
+}
+.product-container {
+    position: relative;
+    padding: 0 20px;
+    width: 100%;
+    height: fit-content;
+    border-collapse: collapse;
+}
+
+/* ✅ Flexbox layout for product grid */
+.product-container .product-listing {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: 15px; /* Ensures proper spacing */
+}
+
+.product-listing a {
+    display: contents; /* Removes extra anchor spacing */
+}
+
+/* ✅ Product Box */
+.product-container .product-listing .product {
+    max-width: 300px; /* Ensures products don't stretch too much */
+    flex: 1 1 250px; /* Ensures responsive behavior */
+}
+
+/* ✅ Product Image with Hover Effect */
+.product-container .product-listing .product .product-image {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 5px;
+    box-shadow: inset 0 0 0 1px #292929;
+}
+
+/* ✅ Default and Hover Image */
+.product-container .product-listing .product .product-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.product-container .product-listing .product .product-image .hover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0; /* Initially hidden */
+}
+
+.product-container .product-listing .product .product-image:hover .hover-img {
+    opacity: 1; /* Show hover image */
+}
+
+.product-container .product-listing .product .product-image:hover .default-img {
+    opacity: 0; /* Hide default image */
+}
+
+/* ✅ Product Details */
+.product-container .product-listing .product .product-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    box-shadow: inset 0 0 0 1px #292929;
+}
+
+.product-container .product-listing .product .product-details .product-name {
+    text-transform: lowercase;
+    font-family: 'Almira-Light';
+    color: #292929;
+    letter-spacing: -0.8px;
+    font-size: 18px;
+    font-weight: lighter;
+}
+
+.product-container .product-listing .product .product-details .product-price {
+    font-size: 14px;
+    font-weight: bolder;
+    font-family: 'Univers-Bold';
+    letter-spacing: -0.5px;
+}
+
+
+
+/* 
+WIP */
